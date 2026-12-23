@@ -3,17 +3,17 @@
   "version": "1.0.0",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "node --watch index.js",
+    "build": "echo \"No build step required for API\"",
     "start": "node index.js",
     "migrate": "node scripts/migrate-sqlite-to-pg.js"
   },
   "dependencies": {
     "abdullah-marriage-bureau": "file:..",
     "bcryptjs": "^2.4.3",
-    "better-sqlite3": "^11.7.0",
     "cloudinary": "^2.5.1",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
@@ -23,5 +23,8 @@
     "jsonwebtoken": "^9.0.2",
     "multer": "^1.4.5-lts.1",
     "pg": "^8.13.1"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.7.0"
   }
 }
