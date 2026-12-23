@@ -547,6 +547,10 @@ app.use((err, _req, res, _next) => {
     return res.status(400).json({ error: err.message });
   }
 
+  if (err?.isSafeMessage) {
+    return res.status(err.statusCode || 502).json({ error: err.message });
+  }
+
   console.error('Server error:', err);
   res.status(500).json({
     error: isProduction ? 'An unexpected server error occurred.' : (err?.message || 'Server error.')

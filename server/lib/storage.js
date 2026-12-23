@@ -68,7 +68,15 @@ export function createStorage({ uploadsDir }) {
   function uploadBufferToCloudinary(buffer, options) {
     return new Promise((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(options, (err, result) => {
-        if (err) return reject(err);
+        if (err) {
+          const msg = err.http_code === 403 || err.http_code === 401
+            ? 'Cloudinary rejected the upload (401/403). Please check that your Cloudinary API Key has upload/create permissions.'
+            : `Image storage upload failed: ${err.message || 'Unknown error'}`;
+          const wrapped = new Error(msg);
+          wrapped.statusCode = 502;
+          wrapped.isSafeMessage = true;
+          return reject(wrapped);
+        }
         resolve(result);
       });
       stream.end(buffer);
