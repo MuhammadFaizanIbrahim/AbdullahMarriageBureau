@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowRight,
+  Briefcase,
   ChevronDown,
   Crown,
   Eye,
   Gem,
+  GraduationCap,
   Heart,
   ImagePlus,
   LayoutDashboard,
@@ -18,6 +20,7 @@ import {
   Save,
   Search,
   ShieldCheck,
+  Sparkles,
   Trash2,
   Upload,
   UsersRound,
@@ -143,7 +146,7 @@ function Landing({ settings: s, gallery, profiles, onAdmin, menu, setMenu }) {
   return (
     <div className="site-shell">
       <div className="topline">
-        <span>Thoughtful introductions. Meaningful futures.</span>
+        <span>Trusted Connections, Lifelong Relations</span>
         <a href={`tel:${s.phone}`}>
           <Phone size={13} /> {s.phone}
         </a>
@@ -157,7 +160,6 @@ function Landing({ settings: s, gallery, profiles, onAdmin, menu, setMenu }) {
           </span>
           <span>
             <b>{s.businessName}</b>
-            <small>ESTABLISHING MEANINGFUL CONNECTIONS</small>
           </span>
         </a>
         <button
@@ -402,19 +404,25 @@ function Landing({ settings: s, gallery, profiles, onAdmin, menu, setMenu }) {
                           )}
                           {profile.education && (
                             <span>
-                              <b>Education</b>
+                              <b>
+                                <GraduationCap size={10} /> Education
+                              </b>
                               {profile.education}
                             </span>
                           )}
                           {profile.profession && (
                             <span>
-                              <b>Profession</b>
+                              <b>
+                                <Briefcase size={10} /> Profession
+                              </b>
                               {profile.profession}
                             </span>
                           )}
                           {profile.religion && (
                             <span>
-                              <b>Religion</b>
+                              <b>
+                                <Sparkles size={10} /> Religion
+                              </b>
                               {[profile.religion, profile.sect].filter(Boolean).join(' · ')}
                             </span>
                           )}
@@ -500,7 +508,7 @@ function Landing({ settings: s, gallery, profiles, onAdmin, menu, setMenu }) {
             ) : (
               <>
                 <figure className="gallery-feature">
-                  <img src="/wedding-hero.webp" alt="Wedding flowers and a couple holding hands" />
+                  <img src="/wh1.avif" alt="Wedding flowers and a couple holding hands" />
                   <figcaption>A beautiful beginning</figcaption>
                 </figure>
                 <div className="gallery-quote">
@@ -509,7 +517,7 @@ function Landing({ settings: s, gallery, profiles, onAdmin, menu, setMenu }) {
                   <small>ABDULLAH MARRIAGE BUREAU</small>
                 </div>
                 <figure className="gallery-detail">
-                  <img src="/wedding-hero.webp" alt="Floral wedding details" />
+                  <img src="/wh3.jpg" alt="Floral wedding details" />
                   <figcaption>With care, at every step</figcaption>
                 </figure>
               </>
